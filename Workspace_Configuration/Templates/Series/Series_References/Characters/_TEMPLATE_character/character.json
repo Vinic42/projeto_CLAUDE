@@ -1,0 +1,33 @@
+{
+  "character_id": "id_do_personagem",
+  "name": "",
+  "role": "protagonista | coadjuvante | recorrente | figurante",
+  "status": "active",
+  "first_appearance": "Episode_001",
+  "visual": {
+    "summary": "",
+    "age_appearance": "",
+    "body": "",
+    "face": "",
+    "hair": "",
+    "eyes": "",
+    "skin": "",
+    "distinctive_marks": []
+  },
+  "default_outfit": {
+    "description": "",
+    "colors": [],
+    "accessories": []
+  },
+  "consistency_rules": [],
+  "personality": "",
+  "behavior": "",
+  "expressions": [],
+  "voice_id": "",
+  "reference_images": [
+    { "file": "images/frente.png", "view": "frente", "notes": "" }
+  ],
+  "generation_prompt_base": "",
+  "intentional_changes": [],
+  "notes": ""
+}

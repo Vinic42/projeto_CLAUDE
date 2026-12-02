@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "video-editor",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["Video_Editor/Application/server.mjs"],
+      "port": 3100
+    }
+  ]
+}

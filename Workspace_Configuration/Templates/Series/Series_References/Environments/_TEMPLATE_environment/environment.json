@@ -1,0 +1,20 @@
+{
+  "environment_id": "id_do_cenario",
+  "name": "",
+  "type": "interior | exterior",
+  "first_appearance": "Episode_001",
+  "description": "",
+  "architecture": "",
+  "layout": "",
+  "key_objects": [],
+  "lighting": "",
+  "atmosphere": "",
+  "palette": [],
+  "variants": [],
+  "reference_images": [
+    { "file": "images/plano_geral.png", "angle": "plano geral", "notes": "" }
+  ],
+  "consistency_rules": [],
+  "permanent_changes": [],
+  "notes": ""
+}

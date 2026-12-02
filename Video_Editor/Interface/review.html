@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revisão — Video Editor</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233fb67a'/%3E%3Cpath d='M6 4l6 4-6 4z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/interface/styles/app.css" />
+    <link rel="stylesheet" href="/interface/styles/review.css" />
+  </head>
+  <body class="review-page">
+    <header id="rv-top">
+      <div class="brand">Revisão</div>
+      <div id="rv-title"></div>
+      <span id="rv-state" class="badge"></span>
+      <span id="rv-version" class="badge"></span>
+      <div class="spacer"></div>
+      <button id="rv-approve" class="approve" hidden title="Aprovar esta versão para o render final">✓ Aprovar esta versão</button>
+      <a id="rv-editor" class="ghost-link" title="Abrir no editor completo">Editor</a>
+    </header>
+    <div id="rv-banner" hidden></div>
+
+    <main id="rv-main">
+      <section id="rv-viewer">
+        <div id="stage">
+          <div id="frame-box">
+            <div id="layers"></div>
+            <div id="stage-msg" hidden></div>
+          </div>
+        </div>
+      </section>
+      <aside id="rv-side">
+        <div class="section-title">Agora</div>
+        <div id="rv-now"></div>
+        <button id="rv-copy" title="Copiar a referência deste momento para colar no chat (C)">Copiar referência do momento (C)</button>
+        <div class="section-title">Cenas</div>
+        <div id="rv-segs"></div>
+        <div class="section-title">Problemas em aberto</div>
+        <div id="rv-issues"></div>
+        <div class="section-title">Como comentar</div>
+        <p class="muted small">Pause no ponto, clique em “Copiar referência” e escreva no chat o que está errado (ex.: <i>"00:18.400 — o rosto deforma"</i>). O Claude localiza, corrige e publica um novo preview; esta tela atualiza sozinha.</p>
+      </aside>
+    </main>
+
+    <footer id="rv-controls">
+      <div id="rv-strip"><div id="rv-strip-segs"></div><div id="rv-loop"></div><div id="rv-head"></div></div>
+      <div class="rv-row">
+        <button id="b-start" title="Início (Home)">⏮</button>
+        <button id="b-back5" title="−5 s (J)">−5s</button>
+        <button id="b-prev" title="Frame anterior (←)">◀︎|</button>
+        <button id="b-play" class="play" title="Reproduzir/pausar (Espaço)">▶</button>
+        <button id="b-next" title="Próximo frame (→)">|▶︎</button>
+        <button id="b-fwd5" title="+5 s (L)">+5s</button>
+        <span class="t-time"><span id="t-cur">00:00.000</span> / <span id="t-dur">00:00.000</span> <span id="t-tc" class="muted"></span></span>
+        <div class="spacer"></div>
+        <button id="b-a" title="Marcar início do trecho para repetir (A)">A</button>
+        <button id="b-b" title="Marcar fim do trecho (B)">B</button>
+        <button id="b-loop" title="Repetir trecho A–B">⟲ Repetir trecho</button>
+        <button id="b-mute" title="Mudo">🔊</button>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="1" />
+        <button id="b-full" title="Tela cheia (F)">⛶</button>
+      </div>
+    </footer>
+
+    <dialog id="modal"></dialog>
+    <div id="toasts"></div>
+    <script type="module" src="/components/reviewPlayer.js"></script>
+  </body>
+</html>

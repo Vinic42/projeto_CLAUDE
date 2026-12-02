@@ -1,0 +1,36 @@
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/build/
+**/.cache/
+**/.vite/
+**/out/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Temporary and generated video files
+**/Cache/
+**/*.part.mp4
+**/*.tmp
+**/.hyperframes/
+
+# Conteúdo pessoal: cada pessoa cria as próprias séries e recursos no próprio PC.
+# O repositório leva só o sistema (Video_Editor, modelos, documentação, instruções do Claude).
+/Series/*
+!/Series/README.md
+/Shared_Resources/*
+!/Shared_Resources/README.md
+
+# Configurações locais do Claude Code (permissões etc.) são de cada máquina
+.claude/settings.local.json

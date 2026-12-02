@@ -1,0 +1,23 @@
+{
+  "voice_id": "id_da_voz",
+  "character_id": "",
+  "type": "character | narrator",
+  "language": "pt-BR",
+  "description": "",
+  "tone": "",
+  "pace": "",
+  "pitch": "",
+  "accent": "",
+  "pronunciation_notes": [],
+  "tool": {
+    "name": "",
+    "voice_name_or_id": "",
+    "settings": {}
+  },
+  "samples": [
+    { "file": "samples/amostra_01.wav", "notes": "" }
+  ],
+  "rules": [],
+  "history": [],
+  "notes": ""
+}

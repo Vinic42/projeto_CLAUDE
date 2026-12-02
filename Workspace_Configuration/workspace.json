@@ -1,0 +1,23 @@
+{
+  "workspace_format_version": 1,
+  "name": "VIDEO_WORKSPACE",
+  "created_at": "2026-12-01",
+  "default_episode_settings": {
+    "resolution": { "width": 1080, "height": 1920 },
+    "frame_rate": 30,
+    "aspect_ratio": "9:16",
+    "audio_sample_rate": 48000
+  },
+  "folders": {
+    "video_editor": "Video_Editor",
+    "series": "Series",
+    "shared_resources": "Shared_Resources",
+    "documentation": "Documentation"
+  },
+  "generators": [
+    { "name": "HyperFrames", "install": "global (comando hyperframes)", "notes": "HTML/CSS/GSAP → MP4. Projetos em Production/<cena>_hf/ de cada episódio." },
+    { "name": "FFmpeg", "install": "PATH", "notes": "Cortes, composições simples, render do editor." },
+    { "name": "TTS Windows", "install": "sistema", "notes": "vw tts (System.Speech)." },
+    { "name": "Remotion", "install": "não instalado", "notes": "Removido em 2026-12-02 (era só o projeto de exemplo). Se necessário: npx create-video@latest numa pasta de ferramenta." }
+  ]
+}
