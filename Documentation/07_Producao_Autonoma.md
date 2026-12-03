@@ -49,8 +49,9 @@ Você não precisa abrir terminal, editar JSON, usar o editor ou mover arquivos.
 - O Claude não pode marcar um problema como "Verificado" — isso é seu.
 
 ## Métodos de produção (escolhidos pelo Claude por cena)
-Disponíveis nesta máquina: **HyperFrames** (HTML/CSS/GSAP → MP4), **FFmpeg**, **TTS do Windows** (Maria/Zira;
-qualidade de voz de sistema). O Remotion foi testado em 2026-12-01, mas o projeto de exemplo foi removido em 2026-12-02;
+Disponíveis nesta máquina: **HyperFrames** (HTML/CSS/GSAP → MP4), **FFmpeg**, **vozes** Kokoro/Chatterbox/Qwen3-TTS
+(locais, gratuitas), ElevenLabs (opcional, cota) e TTS do Windows (rascunho), **3D** com Blender ou Three.js — ver
+[08_Arsenal_Externo.md](08_Arsenal_Externo.md). O Remotion foi testado em 2026-12-01, mas o projeto de exemplo foi removido em 2026-12-02;
 pode ser reinstalado se necessário. Geração de vídeo/imagem por IA só com uma
 ferramenta disponível e autorizada por você (pode ter custo). Todos convergem no manifesto: cada cena é um arquivo em
 `Generated_Clips/` com o método, a ferramenta, o projeto de origem (`Production/`) e o comando registrados — por isso a

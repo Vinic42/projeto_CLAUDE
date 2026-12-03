@@ -1,0 +1,23 @@
+{
+  "format": "dialogue/1",
+  "notes": "Falas do episódio com direção vocal. Gerar: vw voice script <série> <episódio>. Campos de voice_direction: emotion (alegria, tristeza, surpresa, serenidade, curiosidade, medo, confianca, entusiasmo, irritacao, tensao, neutral), intensity 0..1, pace (muito lento|lento|moderado|rapido|muito rapido ou número), intonation, emphasis [trechos], pauses [{after, duration_ms}], volume (sussurro|baixo|normal|alto ou dB), intent. Pausas também podem ir no texto: [pausa 500]. O que o motor não suporta é informado, não simulado.",
+  "speakers": { "narrador": "narrador" },
+  "defaults": { "engine": null },
+  "lines": [
+    {
+      "line_id": "scene_001_l01",
+      "scene_id": "scene_001",
+      "speaker": "narrador",
+      "text": "Às vezes, as maiores mudanças começam quando menos esperamos.",
+      "voice_direction": {
+        "emotion": "serenidade",
+        "intensity": 0.4,
+        "pace": "lento",
+        "intonation": "calorosa",
+        "emphasis": ["maiores mudanças"],
+        "pauses": [{ "after": "começam", "duration_ms": 500 }],
+        "intent": "abrir o episódio com calma e curiosidade"
+      }
+    }
+  ]
+}

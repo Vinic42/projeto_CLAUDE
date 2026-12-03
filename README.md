@@ -33,6 +33,10 @@ Também é preciso:
 
 Não há `npm install` no projeto: o editor não tem dependências.
 
+**Opcional — arsenal externo** (vozes naturais, análise de vídeos de referência por link, 3D): o Claude instala tudo
+gratuitamente com `External_ToolsConfigurationinstall.ps1` (Python 3.12 + ambientes, ~7 GB com os modelos) e
+`winget install BlenderFoundation.Blender`. Veja `Documentation/08_Arsenal_Externo.md`.
+
 ## Conferir se está tudo certo
 
 Na pasta do projeto:

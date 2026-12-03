@@ -27,14 +27,23 @@ limitação técnica real, ação irreversível, aprovação final.
   | Método | Quando | Como |
   |---|---|---|
   | HyperFrames (HTML/CSS/GSAP) | motion graphics, personagens/vetores animados por código, texto, câmera 2D | projeto em `Production/<cena>_hf/` (`hyperframes init <pasta> -e blank --non-interactive --skip-skills --resolution portrait|landscape|square`), `hyperframes render <pasta> -o Generated_Clips/<arquivo>.mp4`. Carregue a skill `hyperframes` antes de escrever a composição. |
-  | Remotion (React) | só se o HyperFrames não atender (não instalado) | criar um projeto de ferramenta com `npx create-video@latest` (internet), renderizar com `npx remotion render src/index.ts <Comp> <saída absoluta> --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe"` e registrar no `workspace.json` |
+  | **Short "personagens 2D num mundo 3D"** (three.js + Remotion) | o formato dos shorts de referência do diretor (style bible `Shared_Resources/Style_Bibles/cartoon_3d_shorts/`) | motor em `External_Tools/Animated_Shorts/` (ver README). Copie `src/videos/correio/` para `src/videos/<nome>/`. **O look aprovado (luz, cor, filtro) vem de `src/look/` e é obrigatório por padrão** (`LOOK.md`): dia alaranjado, noite azul luminosa com `makeLamps`, interiores com `interiorShade`. Frames parados com `node scripts/stills.mjs`, conferir com `vw ref compare`, render com `npx remotion render ... --gl=angle --muted` (~13 min para 35 s), som com `audio/` (dsp/sfx_gen/instruments). |
+  | Remotion (outro projeto) | só se nem o HyperFrames nem o motor acima atenderem | criar um projeto de ferramenta com `npx create-video@latest` (internet), renderizar com `npx remotion render src/index.ts <Comp> <saída absoluta> --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe"` e registrar no `workspace.json` |
   | FFmpeg / scripts | cortes, colagens, efeitos simples, imagens paradas com movimento | script em `Production/scripts/` |
   | Geração por IA (vídeo/imagem) | só se houver ferramenta disponível e autorizada (custo!) | prompts/parâmetros em `Production/<cena>_ai/` |
-  | TTS | narração/falas | `vw tts --series <s> --episode <e> --voice-id <id> --text-file ... --out Audio/Voice/<cena>_fala.wav` (voz registrada) ou `--voice "Microsoft Maria Desktop"` |
+  | Voz (vw voice) | narração/falas | escreva `Scripts/dialogue.json` (falas com `line_id`, `scene_id`, `speaker`, `voice_direction`) → `vw voice script <s> <e>`: gera `Audio/Voice/<line_id>.wav` na voz da ficha, verifica (transcrição, pausas, cortes) e grava tempos por palavra em `Production/audio/<line_id>.words.json`; corrija só as falas com problema (`--only`). Rascunho rápido: `vw tts` (Windows) |
+  | 3D (vw 3d) | objeto/cenário 3D, câmera 3D | `vw 3d new <s> <e> <cena> --kind blender|three` → editar `Production/<cena>_3d/` → `vw 3d render` (imprime o add/replace-segment). Blender usa Cycles em CPU nesta máquina (lento: prefira Three.js para movimento leve) |
 - Caminhos de saída de ferramentas externas (hyperframes, remotion, ffmpeg) são relativos ao diretório atual: use o caminho
   completo `Series/<s>/Episodes/<e>/Generated_Clips/<arquivo>` (ou absoluto, ao rodar de dentro de outra pasta).
-- Qualidade das vozes do Windows é de "voz de sistema": serve para rascunho e narração simples. Se a série exigir voz
-  natural, avise o usuário e proponha a ferramenta (pode haver custo) antes de usá-la.
+- Série nova: a ficha `Voices/narrador` (Chatterbox masculino expressivo, padrão escolhido pelo diretor) já vem criada;
+  use-a para a narração, salvo pedido diferente. Séries existentes mantêm as próprias vozes (Como_Funciona = narradora).
+- Vozes: use o motor da ficha de voz; sem ficha, proponha uma (`vw voice compare` gera amostras para o usuário ouvir).
+  Motores locais (Kokoro, Chatterbox, Qwen3) são gratuitos; ElevenLabs só com chave e dentro da cota gratuita (o `vw`
+  recusa plano pago sem `vw tools authorize`). Se o motor da ficha cair, avise a diferença antes de trocar (`--allow-fallback`).
+- Use as durações das falas (`vw voice script` imprime a fala por cena) para dimensionar cada cena; coloque as falas com
+  `vw edit <s> <e> add voice_01 Audio/Voice/<line_id>.wav <início>`.
+- Referências do usuário (links/arquivos): `vw ref analyze ... --series <s>`, leia `frames/sheet_*.jpg`, registre
+  `vw ref note` por cena e o "o que aproveitar" (`vw ref note <id> inspiration --desc`), depois consulte o relatório.
 - Resolução/FPS do episódio: `vw timeline` (settings) ou `Series_Data/series.json`.
 
 ## 4. Produzir e montar

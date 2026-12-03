@@ -1,0 +1,33 @@
+{
+  "kind": "blender",
+  "script": "scene.py",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 4,
+  "engine": "CYCLES",
+  "samples": 24,
+  "background": [0.015, 0.018, 0.03],
+  "world_strength": 0.6,
+  "objects": [
+    { "type": "plane", "name": "chao", "location": [0, 0, 0], "scale": 12, "color": [0.05, 0.05, 0.06], "roughness": 0.35 },
+    {
+      "type": "torus", "name": "heroi", "location": [0, 0, 1.4], "rotation": [70, 0, 0], "scale": 0.9,
+      "color": [0.95, 0.55, 0.15], "metallic": 0.6, "roughness": 0.45,
+      "keyframes": [{ "t": 0, "rotation": [70, 0, 0] }, { "t": 4, "rotation": [70, 0, 120] }]
+    },
+    { "type": "sphere", "name": "nucleo", "location": [0, 0, 1.4], "scale": 0.35, "color": [0.4, 0.8, 1.0], "emission": 3 },
+    { "type": "text", "name": "titulo", "text": "Como funciona", "location": [0, 0.5, 3.1], "rotation": [90, 0, 0], "scale": 0.45, "color": [0.95, 0.95, 0.97], "extrude": 0.03 }
+  ],
+  "camera": {
+    "lens": 32,
+    "keyframes": [
+      { "t": 0, "location": [0, -9, 2.2], "target": [0, 0, 1.8] },
+      { "t": 4, "location": [1.2, -6, 1.8], "target": [0, 0, 1.6] }
+    ]
+  },
+  "lights": [
+    { "type": "AREA", "location": [-3, -3, 5], "energy": 900, "size": 4, "color": [1.0, 0.92, 0.82], "target": [0, 0, 1] },
+    { "type": "AREA", "location": [4, 3, 3], "energy": 600, "size": 3, "color": [0.6, 0.75, 1.0], "target": [0, 0, 1.4] }
+  ]
+}

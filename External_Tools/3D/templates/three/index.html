@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #05060a;
+        --ink: #f2f2f5;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: sans-serif; }
+      #stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #title-wrap { position: absolute; left: 0; right: 0; top: 260px; text-align: center; }
+      #title { color: var(--ink); font-size: 96px; font-weight: 700; letter-spacing: -0.03em; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Modelo Three.js para o workspace (External_Tools/3D/templates/three). Cada quadro é desenhado a partir do
+         tempo da timeline (evento hf-seek): render determinístico, sem relógio, sem requestAnimationFrame. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <canvas id="stage" class="clip" data-start="0" data-duration="4" data-track-index="0" width="1080" height="1920"></canvas>
+      <div id="title-wrap" class="clip" data-start="0" data-duration="4" data-track-index="1">
+        <h1 id="title" data-var-text="title">Como funciona</h1>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+    <script type="module">
+      import * as THREE from "./assets/three/three.module.js";
+
+      const DURATION = 4;
+      const canvas = document.getElementById("stage");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1080, 1920, false);
+      renderer.toneMapping = THREE.AgXToneMapping;
+      renderer.shadowMap.enabled = true;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x05060a);
+      const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.1, 100);
+
+      // Luz: key quente + rim frio + contato no chão.
+      const key = new THREE.DirectionalLight(0xffe8d0, 2.4);
+      key.position.set(-3, 5, 4);
+      key.castShadow = true;
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0x9cc0ff, 1.6);
+      rim.position.set(4, 2, -3);
+      scene.add(rim);
+      scene.add(new THREE.HemisphereLight(0x8090b0, 0x101014, 0.35));
+
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x0c0d12, roughness: 0.6 }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const hero = new THREE.Mesh(new THREE.TorusKnotGeometry(0.8, 0.26, 220, 32), new THREE.MeshStandardMaterial({ color: 0xf08c26, metalness: 0.55, roughness: 0.45 }));
+      hero.position.y = 1.4;
+      hero.castShadow = true;
+      scene.add(hero);
+
+      const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+      // Estado do quadro é função pura de t.
+      function renderAt(t) {
+        const p = ease(Math.min(1, Math.max(0, t / DURATION)));
+        hero.rotation.set(0.4 + p * 1.2, p * Math.PI * 1.5, 0);
+        camera.position.set(Math.sin(p * 0.6) * 2.2, 2.0 + p * 0.3, 10 - p * 2.2); // aproximação (dolly-in)
+        camera.lookAt(0, 1.5, 0);
+        renderer.render(scene, camera);
+      }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>

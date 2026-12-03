@@ -8,16 +8,27 @@
   "pace": "",
   "pitch": "",
   "accent": "",
+  "personality": "",
   "pronunciation_notes": [],
+  "preferred_engine": "",
+  "engines": {
+    "kokoro": { "voice": "", "speed": 1.0 },
+    "chatterbox": { "voice": "samples/referencia_autorizada.wav", "exaggeration": 0.5, "cfg_weight": 0.5 },
+    "qwen3-tts": { "voice": "" },
+    "elevenlabs": { "voice": "", "model_id": "eleven_multilingual_v2", "stability": 0.5, "similarity_boost": 0.75, "style": 0 },
+    "windows-sapi": { "voice": "Microsoft Maria Desktop" }
+  },
+  "fallback_order": [],
+  "default_direction": { "emotion": "neutral", "intensity": 0.5, "pace": "moderado" },
   "tool": {
     "name": "",
     "voice_name_or_id": "",
     "settings": {}
   },
   "samples": [
-    { "file": "samples/amostra_01.wav", "notes": "" }
+    { "file": "samples/amostra_01.wav", "notes": "", "authorized": false }
   ],
   "rules": [],
   "history": [],
-  "notes": ""
+  "notes": "preferred_engine + engines.<motor> definem como reproduzir a voz (vw voice). Remova os motores não usados. 'tool' é o formato antigo e continua aceito."
 }

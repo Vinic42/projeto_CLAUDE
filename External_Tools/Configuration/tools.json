@@ -1,0 +1,343 @@
+{
+  "registry_format_version": 1,
+  "notes": "Cadastro central das ferramentas externas. Dados estáticos (licença, cota, alternativas). O estado dinâmico (instalado, versão, última verificação, consumo) fica em External_Tools/Logs/ (não versionado). Para cadastrar uma ferramenta nova, acrescente um item aqui e um adaptador (ver External_Tools/README.md).",
+  "categories": {
+    "download": "Download de vídeos de referência",
+    "transcription": "Transcrição com timestamps",
+    "video_analysis": "Análise visual / detecção de cenas",
+    "voice": "Narração e vozes (TTS)",
+    "3d": "Produção 3D",
+    "video": "Processamento e render de vídeo"
+  },
+  "tools": [
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "category": "download",
+      "kind": "local",
+      "priority": 1,
+      "check": {
+        "venv": "core",
+        "module": "yt_dlp"
+      },
+      "license": "Unlicense (domínio público)",
+      "commercial": "Ferramenta livre; o conteúdo baixado segue os direitos/termos de cada vídeo e plataforma.",
+      "quota": null,
+      "alternatives": [
+        "arquivo-manual"
+      ],
+      "notes": "Sem cookies nem login: só conteúdo público/não listado. Não contorna DRM, paywall ou restrições."
+    },
+    {
+      "id": "arquivo-manual",
+      "name": "Arquivo enviado pelo usuário",
+      "category": "download",
+      "kind": "local",
+      "priority": 2,
+      "check": {
+        "always": true
+      },
+      "license": "—",
+      "quota": null,
+      "alternatives": [],
+      "notes": "vw ref add <arquivo>: mesmo fluxo de análise sem download."
+    },
+    {
+      "id": "whisperx",
+      "name": "WhisperX",
+      "category": "transcription",
+      "kind": "local",
+      "priority": 1,
+      "check": {
+        "venv": "whisperx",
+        "module": "whisperx"
+      },
+      "license": "BSD-2-Clause (código); modelos Whisper MIT; alinhamento wav2vec2 (Apache-2.0/MIT conforme o modelo)",
+      "quota": null,
+      "hardware": "CPU int8 viável (modelo small/medium). Diarização (pyannote) exige token gratuito do Hugging Face e aceite dos termos do modelo.",
+      "credentials": [
+        {
+          "env": "HF_TOKEN",
+          "required_for": "diarização (identificar falantes)",
+          "optional": true
+        }
+      ],
+      "alternatives": [
+        "faster-whisper"
+      ],
+      "notes": "Timestamps por segmento e por palavra (alinhamento forçado)."
+    },
+    {
+      "id": "faster-whisper",
+      "name": "faster-whisper (sem alinhamento wav2vec2)",
+      "category": "transcription",
+      "kind": "local",
+      "priority": 2,
+      "check": {
+        "venv": "whisperx",
+        "module": "faster_whisper"
+      },
+      "license": "MIT",
+      "quota": null,
+      "alternatives": [],
+      "notes": "Já vem com o WhisperX. Palavras com tempo do próprio Whisper (menos preciso)."
+    },
+    {
+      "id": "pyscenedetect",
+      "name": "PySceneDetect + OpenCV",
+      "category": "video_analysis",
+      "kind": "local",
+      "priority": 1,
+      "check": {
+        "venv": "core",
+        "module": "scenedetect"
+      },
+      "license": "BSD-3-Clause (PySceneDetect), Apache-2.0 (OpenCV)",
+      "quota": null,
+      "alternatives": [
+        "ffmpeg-scene"
+      ],
+      "notes": "Cortes de cena + movimento médio por cena. A interpretação dos frames é feita pelo Claude (visão) em folhas de contato."
+    },
+    {
+      "id": "ffmpeg-scene",
+      "name": "FFmpeg (filtro scene)",
+      "category": "video_analysis",
+      "kind": "local",
+      "priority": 2,
+      "check": {
+        "command": "ffmpeg"
+      },
+      "license": "LGPL/GPL",
+      "quota": null,
+      "alternatives": []
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro-82M",
+      "category": "voice",
+      "kind": "local",
+      "priority": 1,
+      "check": {
+        "venv": "kokoro",
+        "module": "kokoro"
+      },
+      "license": "Apache-2.0 (modelo e vozes) — uso comercial permitido",
+      "quota": null,
+      "languages": [
+        "pt-BR (pf_dora, pm_alex, pm_santa)",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "zh",
+        "hi"
+      ],
+      "controls": {
+        "speed": true,
+        "pauses": "por trechos (silêncio real inserido)",
+        "emotion": false,
+        "emphasis": false,
+        "voice_design": false
+      },
+      "hardware": "CPU leve (82M parâmetros).",
+      "alternatives": [
+        "chatterbox",
+        "windows-sapi"
+      ],
+      "notes": "Rápido e estável. Sem controle de emoção: a direção vira velocidade + pausas."
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox Multilingual (Resemble AI)",
+      "category": "voice",
+      "kind": "local",
+      "priority": 2,
+      "check": {
+        "venv": "chatterbox",
+        "module": "chatterbox"
+      },
+      "license": "MIT — uso comercial permitido. Saída tem marca d'água inaudível (Perth).",
+      "quota": null,
+      "languages": [
+        "pt (e mais 22)"
+      ],
+      "controls": {
+        "speed": false,
+        "pauses": "por trechos",
+        "emotion": "exaggeration + cfg_weight (intensidade expressiva)",
+        "emphasis": false,
+        "voice_design": "por áudio de referência (clonagem) — só de vozes autorizadas"
+      },
+      "hardware": "Testado em 2026-12-02 (Ryzen 7 5700U, CPU): ~4 min para uma frase de 5 s incluindo carregar o modelo (~3,8 GB de RAM). Lento: usar em falas-chave, não em narração longa.",
+      "alternatives": [
+        "kokoro",
+        "qwen3-tts"
+      ],
+      "notes": "EXIGE amostra de referência em pt-BR (engines.chatterbox.voice). Testado: com a voz padrão (inglesa) as 3 tentativas tiveram palavras inventadas e ruído no final; com referência pt-BR, WER 0% e pausa correta na 1ª tentativa. Só use amostras que você tem direito de usar (ex.: vozes do Kokoro, Apache-2.0, ou gravações próprias autorizadas). Teste 2 (2026-12-02): voz padrão com cfg_weight 0 também falhou nas 3 tentativas (palavras inventadas, ruído final) — não usar a voz padrão em pt. Referência pt-BR com exaggeration 0,7 / cfg 0,3: aprovado (WER 0%, pausa 604/500 ms) e mais expressivo. A expressividade vem sobretudo da amostra: amostra expressiva → fala expressiva."
+    },
+    {
+      "id": "qwen3-tts",
+      "name": "Qwen3-TTS 0.6B CustomVoice",
+      "category": "voice",
+      "kind": "local",
+      "priority": 3,
+      "check": {
+        "venv": "qwen3tts",
+        "module": "qwen_tts"
+      },
+      "license": "Apache-2.0",
+      "quota": null,
+      "languages": [
+        "pt",
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "ru",
+        "zh",
+        "ja",
+        "ko"
+      ],
+      "controls": {
+        "speed": false,
+        "pauses": "por trechos",
+        "emotion": "instrução em linguagem natural (instruct)",
+        "emphasis": "instrução",
+        "voice_design": "clonagem de timbre por amostra (modelo 0.6B-Base, sem instrução); timbres prontos com instrução (0.6B-CustomVoice)"
+      },
+      "hardware": "Testado em 2026-12-02 (CPU float32): ~2 min por frase de 5 s, ~4 GB de RAM; modelo 2,4 GB. 1.7B/VoiceDesign não recomendado com 11 GB de RAM.",
+      "alternatives": [
+        "chatterbox",
+        "kokoro"
+      ],
+      "notes": "9 timbres prontos (Ryan, Aiden, Vivian, Serena, Dylan, Eric, Uncle_Fu, Ono_Anna, Sohee) — nenhum é nativo de pt-BR: ouça antes de adotar. Emoção, entonação e ênfase por instrução (testado: WER 0%). Clonagem testada (2026-12-02) com amostra pt-BR: WER 0%, pausa 543/500 ms, sem sotaque do timbre pronto; nesse modo a emoção vem da amostra (instrução não é aceita). Ficha: engines.qwen3-tts.voice = samples/x.wav e ref_text = texto falado na amostra (opcional, melhora o resultado)."
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs API",
+      "category": "voice",
+      "kind": "api",
+      "priority": 5,
+      "check": {
+        "env": "ELEVENLABS_API_KEY"
+      },
+      "credentials": [
+        {
+          "env": "ELEVENLABS_API_KEY",
+          "required_for": "qualquer uso",
+          "optional": false
+        }
+      ],
+      "license": "Plano gratuito: SEM licença comercial (uso não comercial, exige atribuição). Uso comercial só em plano pago.",
+      "quota": {
+        "type": "credits_monthly",
+        "free_amount": 10000,
+        "unit": "créditos (~1 por caractere nos modelos multilíngues; ~0,5 nos Flash/Turbo)",
+        "official_query": "GET /v1/user/subscription (character_count / character_limit)",
+        "source": "elevenlabs.io/pricing — conferido em 2026-12-02 por fontes secundárias; confirme no painel",
+        "paid_requires_authorization": true
+      },
+      "controls": {
+        "speed": "voice_settings.speed (0,7–1,2)",
+        "pauses": "por trechos",
+        "emotion": "stability/style; no eleven_v3 etiquetas de áudio reais ([whispers], [sad]…)",
+        "emphasis": "eleven_v3 (CAIXA ALTA/etiquetas)",
+        "voice_design": "biblioteca de vozes / Voice Design"
+      },
+      "alternatives": [
+        "chatterbox",
+        "kokoro",
+        "qwen3-tts"
+      ],
+      "notes": "Opção premium, usada só quando a ficha de voz ou o pedido escolhe (prioridade baixa de propósito: o plano gratuito não permite uso comercial). Recusa plano pago sem autorização registrada."
+    },
+    {
+      "id": "windows-sapi",
+      "name": "TTS do Windows (System.Speech)",
+      "category": "voice",
+      "kind": "local",
+      "priority": 9,
+      "check": {
+        "platform": "win32"
+      },
+      "license": "Sistema operacional",
+      "quota": null,
+      "languages": [
+        "pt-BR (Microsoft Maria)"
+      ],
+      "controls": {
+        "speed": "rate -10..10",
+        "pauses": "por trechos",
+        "emotion": false,
+        "emphasis": false
+      },
+      "alternatives": [],
+      "notes": "Já existia (vw tts). Voz robótica: só rascunho/guia de tempo."
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "category": "3d",
+      "kind": "local",
+      "priority": 1,
+      "check": {
+        "blender": true
+      },
+      "license": "GPL (programa); arquivos/renders produzidos são seus",
+      "quota": null,
+      "hardware": "Testado em 2026-12-02: EEVEE NÃO funciona nesta GPU (AMD Radeon integrada, driver 27.20.14016 de 2021: erro de compilação de shader em OpenGL e Vulkan). Usar Cycles em CPU (~1,3 s/quadro a 25% da resolução; ~20 s/quadro em 1080×1920 com 16–24 amostras). Atualizar o driver AMD pode habilitar o EEVEE (não testado).",
+      "alternatives": [
+        "threejs-hyperframes"
+      ],
+      "notes": "Automação por Python em modo background (sem abrir a interface)."
+    },
+    {
+      "id": "threejs-hyperframes",
+      "name": "Three.js dentro do HyperFrames",
+      "category": "3d",
+      "kind": "local",
+      "priority": 2,
+      "check": {
+        "command": "hyperframes",
+        "file": "External_Tools/3D/vendor/three/three.module.js"
+      },
+      "license": "MIT (three.js)",
+      "quota": null,
+      "alternatives": [
+        "blender"
+      ],
+      "notes": "3D leve no navegador, renderizado quadro a quadro pelo HyperFrames; combina com HTML/CSS/GSAP."
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "category": "video",
+      "kind": "local",
+      "priority": 1,
+      "check": {
+        "command": "hyperframes"
+      },
+      "license": "ver pacote npm",
+      "quota": null,
+      "alternatives": [
+        "ffmpeg"
+      ]
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "video",
+      "kind": "local",
+      "priority": 1,
+      "check": {
+        "command": "ffmpeg"
+      },
+      "license": "LGPL/GPL",
+      "quota": null,
+      "alternatives": []
+    }
+  ]
+}

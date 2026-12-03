@@ -1,0 +1,32 @@
+{
+  "voice_id": "narrador",
+  "character_id": "",
+  "type": "narrator",
+  "language": "pt-BR",
+  "description": "Narrador padrão das séries novas: voz masculina, humana e expressiva.",
+  "tone": "caloroso e expressivo",
+  "pace": "moderado",
+  "pitch": "médio-grave",
+  "accent": "português brasileiro",
+  "personality": "envolvente, conversa com o espectador",
+  "pronunciation_notes": [],
+  "preferred_engine": "chatterbox",
+  "engines": {
+    "chatterbox": { "voice": "@shared/Voice_Samples/narrador_masc_expressivo_ref.wav", "exaggeration": 0.5, "cfg_weight": 0.5 },
+    "kokoro": { "voice": "pm_alex", "speed": 1.0 },
+    "qwen3-tts": { "voice": "@shared/Voice_Samples/narrador_masc_expressivo_ref.wav", "ref_text": "Você já parou pra pensar em como tudo isso começou? Pois é. Ninguém imaginava! E, de repente, tudo mudou. Incrível, não é?" }
+  },
+  "fallback_order": ["kokoro", "qwen3-tts"],
+  "default_direction": { "emotion": "neutral", "intensity": 0.5, "pace": "moderado" },
+  "samples": [
+    { "file": "@shared/Voice_Samples/narrador_masc_expressivo_ref.wav", "notes": "Referência sintética (Chatterbox a partir do Kokoro pm_alex), uso livre. Ver Shared_Resources/Voice_Samples/README.md.", "authorized": true }
+  ],
+  "rules": [
+    "Usar sempre esta voz (Chatterbox + amostra acima) em todos os episódios da série.",
+    "Se o Chatterbox estiver indisponível, a alternativa mais próxima é o Kokoro pm_alex (mesmo timbre de origem, sem expressividade) — só com aprovação do diretor."
+  ],
+  "history": [
+    { "date": "2026-12-02", "change": "Escolhida pelo diretor como voz padrão do narrador das séries novas (amostra 9_chatterbox_masc_expressivo).", "episode": null }
+  ],
+  "notes": "Criada automaticamente com a série. Se a série não tiver narrador, ou tiver narradora, pode apagar/alterar esta ficha antes do 1º episódio."
+}

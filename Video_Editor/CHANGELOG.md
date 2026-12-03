@@ -1,5 +1,21 @@
 # Changelog
 
+## Medição de estilo — 2026-12-03 (sem mudança de versão do editor; formatos inalterados)
+- `vw ref measure <ref_id|vídeo>` (`External_Tools/Video_Analysis/measure.py`) mede todos os frames: câmera (inclui
+  push-in lento) e suavização, cortes secos × crossfades, cor e luz, traço de nanquim, profundidade e palavras/s.
+  Gera relatório, CSV por frame, gráficos e folhas de contato.
+- `vw ref compare <A,...> <B,...>` compara as métricas com tolerâncias (✔/✖) e sobrepõe o perfil de câmera.
+- Referência de método: repositório MIT `mromidev/claude-animated-shorts`, clonado em
+  `External_Tools/Third_Party/claude-animated-shorts/` (só leitura; nada dele é executado sem revisão).
+
+## Arsenal externo — 2026-12-02 (sem mudança de versão do editor; formatos inalterados)
+- `vw` carrega `External_Tools/Integrations/cli.mjs` se existir: comandos `tools`, `ref`, `voice`, `3d`
+  (ver `Documentation/08_Arsenal_Externo.md`). Sem a pasta, o `vw` funciona como antes.
+- Modelos: `Scripts/dialogue.json` (falas com direção vocal) no episódio; ficha de voz ganhou `preferred_engine`,
+  `engines`, `fallback_order`, `default_direction` (campo `tool` antigo continua aceito).
+- Séries novas já vêm com `Voices/narrador` (voz padrão escolhida pelo diretor); amostras `@shared/...` nas fichas;
+  `vw context` mostra o motor preferido da ficha.
+
 ## 1.1.0 — 2026-12-01
 Produção autônoma supervisionada (o Claude opera; o usuário dirige e aprova).
 - Estados do episódio (`Core/episodeState.mjs`): produção → pronto para revisão → em revisão → correção →

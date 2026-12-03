@@ -34,3 +34,20 @@ Thumbs.db
 
 # Configurações locais do Claude Code (permissões etc.) são de cada máquina
 .claude/settings.local.json
+
+# Arsenal externo: ambientes Python, modelos de IA, logs de consumo e segredos ficam só nesta máquina
+/External_Tools/Runtime/
+/External_Tools/Logs/*
+!/External_Tools/Logs/README.md
+/External_Tools/Configuration/secrets.env
+**/__pycache__/
+
+# Conteúdo pessoal de quem usa o sistema: vídeos baixados, relatórios e cópias de repositórios
+/VIDEOS que EU BAIXEI/
+
+# Repositórios de terceiros clonados para consulta (cada máquina clona o seu: ver External_Tools/Animated_Shorts/README.md)
+/External_Tools/Third_Party/
+
+# O style bible do formato 2D-em-3D faz parte do sistema (a skill e o motor o usam)
+!/Shared_Resources/Style_Bibles/
+

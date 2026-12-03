@@ -15,16 +15,25 @@ Documentação: `Documentation/README.md` (fluxo completo em `Documentation/07_P
 
 ## Ferramentas: livre escolha orientada pelo resultado
 Escolha por cena o método com melhor qualidade/controle/facilidade de correção: HyperFrames (HTML/CSS/GSAP → vídeo,
-`hyperframes` instalado), FFmpeg, scripts próprios, Remotion (não instalado: criar projeto novo só se valer a pena),
+`hyperframes` instalado), FFmpeg, scripts próprios, o **motor de shorts 2D-em-3D** (three.js + Remotion,
+`External_Tools/Animated_Shorts/`, look aprovado obrigatório em `src/look/LOOK.md`), outro projeto Remotion só se valer a pena,
 imagens, TTS (`vw tts`, vozes do Windows), ou outras ferramentas disponíveis. O editor é **opcional**.
+**Arsenal externo** (`External_Tools/`, guia `Documentation/08_Arsenal_Externo.md`): `vw ref` (referências por link/arquivo:
+download yt-dlp, transcrição WhisperX, cenas, relatório), `vw voice` (Kokoro, Chatterbox, Qwen3-TTS, ElevenLabs, Windows
+com direção vocal e verificação), `vw 3d` (Blender/Three.js), `vw tools` (disponibilidade, cotas, consumo, alternativas).
 O ponto de encontro é o **manifesto**: cada segmento vira um arquivo em `Generated_Clips/` registrado com
 `vw add-segment`/`replace-segment` (com `--method --tool --source --command`), e o projeto de origem fica em `Production/`.
 Não instale dependências pagas, não use serviços pagos nem consuma créditos sem autorização do usuário.
+- Uso pago (ou plano não gratuito) só após o usuário autorizar no chat → `vw tools authorize <tool> --quote "<mensagem>" --max-credits N`.
+  Cota esgotada/ferramenta indisponível: apresente a alternativa gratuita e as diferenças; troca de voz de personagem
+  recorrente ou queda relevante de qualidade/licença exige confirmação (`--allow-fallback`). Nunca contorne limites.
+- Referências: só conteúdo público, sem login/cookies/DRM; registre URL e metadados; inspire-se na estrutura, não copie.
 
 ## Antes de produzir
 1. `vw context <série>` e leia as referências relevantes (Characters, Voices, Environments, Visual_Style,
    Story_Information, Continuity_Notes incl. `pending_suggestions.md`). Não dependa da memória da conversa.
 2. Personagens/vozes/cenários recorrentes seguem `consistency_rules`. Não invente aparência ou voz nova.
+   Falas: `Scripts/dialogue.json` com `voice_direction` → `vw voice script`, na voz da ficha `Voices/<id>/voice.json`.
 3. Episódios anteriores: só os indicados pelo usuário ou exigidos pela continuidade (`vw episode-info`).
 4. Registre em `Notes/episode_notes.md` o que foi consultado e para quê.
 

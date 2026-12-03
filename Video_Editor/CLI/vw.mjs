@@ -150,7 +150,7 @@ const commands = {
     }
     console.log("VOZES");
     for (const v of listRefItems(path.join(R, "Voices"), "voice.json")) {
-      console.log(`  - ${v.id}: ${v.data.character_id ?? ""} ${v.data.description ?? ""} | ferramenta: ${v.data.tool?.name ?? "?"} ${v.data.tool?.voice_name_or_id ?? ""}`);
+      console.log(`  - ${v.id}: ${v.data.character_id ?? ""} ${v.data.description ?? ""} | ferramenta: ${v.data.preferred_engine ? `${v.data.preferred_engine} ${v.data.engines?.[v.data.preferred_engine]?.voice ?? ""}` : `${v.data.tool?.name || "?"} ${v.data.tool?.voice_name_or_id ?? ""}`}`);
       if (v.files.length) console.log(`      amostras: ${v.files.join(", ")}`);
     }
     console.log("CENÁRIOS");
@@ -257,9 +257,24 @@ const commands = {
 
 Object.assign(commands, productionCommands);
 
+// Arsenal externo (download/transcrição/análise de referências, vozes, 3D, gerenciador de ferramentas).
+// Opcional: se External_Tools/ não existir, o vw continua funcionando só com os comandos acima.
+const XT_URL = new URL("../../External_Tools/Integrations/cli.mjs", import.meta.url);
+let XT_HELP = "";
+if (fs.existsSync(XT_URL)) {
+  try {
+    const xt = await import(XT_URL);
+    Object.assign(commands, xt.xtCommands);
+    XT_HELP = xt.XT_HELP;
+  } catch (e) {
+    XT_HELP = `
+(Arsenal externo indisponível: ${e.message})`;
+  }
+}
+
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
-  if (!cmd || cmd === "help" || cmd === "--help") return console.log(HELP);
+  if (!cmd || cmd === "help" || cmd === "--help") return console.log(HELP + XT_HELP);
   const fn = commands[cmd];
   if (!fn) throw new UserError(`Comando desconhecido: ${cmd}\n\n${HELP}`);
   const { pos, opt } = parseArgs(rest);
